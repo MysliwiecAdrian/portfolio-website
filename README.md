@@ -18,6 +18,6 @@ My personal portfolio website showcasing my work, skills, and experience.
 - TypeScript  
 - CSS  
 - Vite (build tool)  
-- Node.js / npm  W
+- Node.js / npm
 
 ---

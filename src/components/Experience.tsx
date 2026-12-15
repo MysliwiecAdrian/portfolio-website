@@ -76,7 +76,7 @@ const education = [
     school: "CUNY Hunter College",
     location: "Manhattan, NYC",
     period: "2021 - 2025",
-    description: "Focused on global economics, public policy, and real-world mathematical applications. Graduated Manga Cum Laude. Minor in Sociology. Thomas Hunter Honors Program."
+    description: "Focused on global economics, public policy, and real-world mathematical applications. Graduated Magna Cum Laude. Minor in Sociology. Thomas Hunter Honors Program."
   }
 ];
 
