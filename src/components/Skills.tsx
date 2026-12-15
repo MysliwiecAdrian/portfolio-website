@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Progress } from "./ui/progress";
-import { Code2, Palette, Database, Globe, FileCode, Settings } from "lucide-react";
+import { Code2, Palette, Database, Globe, FileCode, Settings, ClipboardCheck } from "lucide-react";
 
 const skillCategories = [
   {
@@ -68,6 +68,17 @@ const skillCategories = [
       { name: "Agile", level: 92 },
       { name: "Jira/Linear", level: 80 },
       { name: "Outsystems", level: 78 }
+    ]
+  },
+  {
+    id: 7,
+    title: "AI & Quality Assurance",
+    icon: <ClipboardCheck className="w-6 h-6" />,
+    skills: [
+      { name: "Defect Management", level: 88 },
+      { name: "qTest", level: 85 },
+      { name: "Test Reporting", level: 85 },
+      { name: "AI Tools (Claude)", level: 82 }
     ]
   }
 ];
