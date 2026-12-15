@@ -26,7 +26,7 @@ const projects = [
   {
     id: 3,
     title: "Operating System Simulation",
-    description: "Analytics dashboard with real-time data visualization and advanced filtering capabilities.",
+    description: "Simulates core operating system behavior, including round-robin CPU scheduling, process creation and termination, disk I/O queues, and paged memory with LRU-based replacement.",
     image: "https://media.gettyimages.com/id/1226017761/video/flying-through-binary-code-blue-loopable-animation-computer-software-artificial-intelligence.jpg?s=640x640&k=20&c=BcGrMCUYslT9o8Md-X6P7uB0noq56rG0FdEbqe7cBhA=",
     technologies: ["C++"],
     liveUrl: "#",

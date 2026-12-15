@@ -4,11 +4,25 @@ import { CalendarDays, MapPin } from "lucide-react";
 
 const experiences = [
   {
+    id: 5,
+    title: "AI Native Software Engineering Analyst",
+    company: "Accenture",
+    location: "Manhattan, NY",
+    period: "August 2026 - Present",
+    description: "Support software testing and delivery for a large-scale, multi-country project.",
+    achievements: [
+      "Manage defect tracking in qTest, coordinating with the workstream lead and testers",
+      "Keep test reporting accurate and prepare status updates for leadership",
+      "Began developing an AI-based tool for tracking project scope"
+    ],
+    technologies: ["qTest", "Claude", "Software Testing", "Defect Management"]
+  },
+  {
     id: 1,
     title: "Adjunct Lecturer",
     company: "CUNY Hunter College",
     location: "Manhattan, NY",
-    period: "Sept. 2025 - Present",
+    period: "August 2025 - July 2026",
     description: "Educate multiple sections of Software Analysis & Design I (C++) in Object Oriented Principles.",
     achievements: [
       "Improve student work completion and grades by 40%",
