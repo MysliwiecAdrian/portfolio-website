@@ -55,7 +55,7 @@ window.SOLAR = {
     contact: "Email, GitHub and LinkedIn"
   },
   short: {
-    cs: "Computer Science", econ: "Economics", minor: "Sociology Minor",
+    cs: "Computer Science", econ: "Economics", minor: "Sociology",
     unordinary: "Unordinary", campus: "Campus Management", ossim: "OS Simulation",
     accenture: "Accenture", hunter: "Hunter College", unadat: "Unadat", msk: "Sloan Kettering", pharmaspectra: "Pharmaspectra"
   },
