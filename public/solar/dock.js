@@ -4,7 +4,7 @@
   'use strict';
   const Solar = window.Solar = window.Solar || {};
   const esc = Solar.esc || (s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'));
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = document.documentElement.classList.contains('still');
   const FADE = reduced ? 0 : 250;
 
   Solar.dock = {

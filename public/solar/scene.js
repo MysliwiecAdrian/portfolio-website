@@ -116,6 +116,7 @@
     function flat(look) { return new T.Color(FALLBACK[look] || FALLBACK.moon).convertSRGBToLinear(); }
     function make(look, o) { try { return (src && src.make(look, o)) || {}; } catch (e) { return {}; } }
     var small = Math.min(window.innerWidth || 1024, window.innerHeight || 1024) < 600;
+    var texSize = small ? 768 : 1024; // phones draw planets smaller and have slower processors
 
     // ---------- light ----------
     // No decay, so the outer planets are lit as well as the inner ones.
@@ -182,7 +183,7 @@
       var plain = new T.Mesh(sphere, keep(new T.MeshStandardMaterial({ color: flat(d.look), roughness: 0.95, metalness: 0 })));
       b.tilt.add(plain);
       function build() {
-        var t = isSun ? {} : make(d.look, { size: 1024 });
+        var t = isSun ? {} : make(d.look, { size: texSize });
         var map = tex(t.map, !isSun), mat;
         if (isSun) {
           // sampled raw and written raw, so it stays in display space
@@ -237,7 +238,7 @@
       if (isSun) {
         build();
         jobs.push({ body: b, run: function () {
-          var m = tex(make("sun", { size: 1024 }).map, false);
+          var m = tex(make("sun", { size: texSize }).map, false);
           if (m) { sunUniforms.map.value = m; sunUniforms.hasMap.value = 1; }
         } });
       } else jobs.push({ body: b, run: build });
@@ -550,7 +551,8 @@
       if (dead || lost || document.hidden) return;
       var raw = last ? (now - last) / 1000 : 1 / 60; last = now;
       // If frames stay slow, lower the resolution a step (never below 1x).
-      if (raw < 0.5) { seen++; if (raw > 0.03) slow++; }
+      if (raw < 0.5) { seen++; if (raw > 0.036) slow++; } // a steady 30 fps (battery saver) is fine as it is
+      if (flight) seen = slow = 0; // judge speed in calm frames only, and never resize mid-flight
       if (seen >= 50) {
         if (slow > 35 && ratio > 1) { ratio = Math.max(1, ratio - 0.5); applySize(); }
         seen = slow = 0;
@@ -566,7 +568,7 @@
     function rest() { if (raf) cancelAnimationFrame(raf); raf = 0; }
 
     // ---------- size ----------
-    var ratio = Math.min(window.devicePixelRatio || 1, 2), screenRatio = window.devicePixelRatio;
+    var maxRatio = small ? 1.5 : 2, ratio = Math.min(window.devicePixelRatio || 1, maxRatio), screenRatio = window.devicePixelRatio;
     function applySize() {
       renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); dpr.value = ratio;
       camera.aspect = W / H; camera.updateProjectionMatrix();
@@ -575,7 +577,7 @@
       if (dead) return;
       var w = canvas.clientWidth || window.innerWidth || 1, h = canvas.clientHeight || window.innerHeight || 1;
       if (w === W && h === H && screenRatio === window.devicePixelRatio) return;
-      if (screenRatio !== window.devicePixelRatio) { screenRatio = window.devicePixelRatio; ratio = Math.min(screenRatio || 1, 2); }
+      if (screenRatio !== window.devicePixelRatio) { screenRatio = window.devicePixelRatio; ratio = Math.min(screenRatio || 1, maxRatio); }
       W = w; H = h; applySize();
       if (started) draw(0); // resizing clears the canvas, so repaint at once
     }
@@ -657,6 +659,7 @@
     // whatever is in focus first, then planets outward from the sun, then moons.
     function nextJob() {
       if (dead || !jobs.length) return;
+      if (flight) { setTimeout(nextJob, 60); return; } // drawing a texture blocks, so never during a camera move
       var best = 0, score = Infinity;
       jobs.forEach(function (j, i) {
         var s = i + (j.moon ? 100 : 0) + (j.body.id === focusId ? -1000 : 0);

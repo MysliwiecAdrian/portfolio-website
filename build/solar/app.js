@@ -6,7 +6,7 @@
   const P = D.person;
   const $ = (s, r = document) => r.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = document.documentElement.classList.contains('still');
   const layoutName = () => (innerWidth >= 900 ? 'side' : 'top');
 
   let scene = null, held = false;
@@ -34,6 +34,20 @@
     const links = $('#links');
     if (links) links.innerHTML = P.links.map(l =>
       `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
+    if (links && (reduced || matchMedia('(prefers-reduced-motion: reduce)').matches)) addMotionSwitch(links);
+  }
+
+  // Shown only to visitors whose device asks for reduced motion (or who already turned it off here).
+  function addMotionSwitch(links) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'motion';
+    btn.textContent = reduced ? 'Motion on' : 'Motion off';
+    btn.addEventListener('click', () => {
+      try { localStorage.setItem('solar-motion', reduced ? 'on' : 'off'); } catch (e) { return; }
+      location.reload();
+    });
+    links.appendChild(btn);
   }
 
   /* ---- State ---- */
