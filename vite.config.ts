@@ -4,7 +4,20 @@
   import path from 'path';
 
   export default defineConfig({
-    plugins: [react()],
+    plugins: [
+      react(),
+      {
+        // "npm run dev" does not serve public/index.html at "/" by itself.
+        name: 'solar-main-page',
+        configureServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            const [pathname, query] = (req.url || '').split('?');
+            if (pathname === '/') req.url = '/index.html' + (query ? '?' + query : '');
+            next();
+          });
+        },
+      },
+    ],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       alias: {
@@ -52,6 +65,8 @@
     build: {
       target: 'esnext',
       outDir: 'build',
+      // The main page is public/index.html (solar system). Vite builds the classic React site at /classic/.
+      rollupOptions: { input: path.resolve(__dirname, 'classic/index.html') },
     },
     server: {
       port: 3000,
