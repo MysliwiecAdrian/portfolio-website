@@ -228,13 +228,17 @@ body:not([data-view=overview]) #hint {
   #hint .touch { display: none; }
 }
 
-/* Reduced motion: no transitions at all */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition: none !important;
-    animation: none !important;
-  }
+/* Motion turned off by the visitor: no transitions at all */
+html.still *, html.still *::before, html.still *::after {
+  transition: none !important;
+  animation: none !important;
 }
+header .links #motion {
+  pointer-events: auto; min-height: 44px; padding: 0; border: 0; background: none;
+  color: var(--muted); font: inherit; cursor: pointer;
+}
+header .links #motion:hover { color: var(--ink); }
+@media (max-width: 899.98px) { header .links #motion { font-size: 15px; } }
 
 /* Phones: name and role on one line each, links in their own row below */
 @media (max-width: 559.98px) {

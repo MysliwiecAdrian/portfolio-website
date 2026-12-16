@@ -83,8 +83,6 @@
   #panel .panel-body { flex: 1 1 auto; margin-top: 12px; padding-bottom: 24px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #panel, #panel .panel-inner, #panel .panel-body { transition: none !important; }
-}
+html.still #panel, html.still #panel .panel-inner, html.still #panel .panel-body { transition: none !important; }
 
 @media (min-width: 900px) { #panel .panel-tabs { margin-left: -10px; } }
