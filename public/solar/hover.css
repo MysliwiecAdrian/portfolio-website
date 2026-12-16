@@ -1,0 +1,58 @@
+/* Planet names and the hover box. Positions are set from hover.js every frame. */
+#hover {
+  position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 3;
+}
+
+/* Names: one real button per body, centred under its planet. */
+#hover .hn {
+  position: absolute; left: 0; top: 0; margin: 0; padding: 4px 8px; border: 0; background: none;
+  font: 400 16px/24px Jost, Futura, "Century Gothic", sans-serif;
+  color: var(--ink, #f1eee8); white-space: nowrap; cursor: pointer; pointer-events: auto;
+  text-shadow: 0 0 3px #08090c, 0 0 10px #08090c, 0 0 18px #08090c;
+  visibility: hidden; transition: opacity .2s;
+  will-change: transform;
+}
+#hover .hn.on { visibility: visible; }
+#hover .hn::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%);
+}
+#hover .hn:hover, #hover .hn:focus-visible {
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em;
+}
+#hover .hn:focus-visible { outline: 1px solid var(--ink, #f1eee8); outline-offset: 3px; border-radius: 2px; }
+
+/* The shared box. The outer element is placed each frame, the inner one fades and slides. */
+#hover .hb {
+  position: absolute; left: 0; top: 0; box-sizing: border-box; max-width: 260px;
+  padding: 10px 14px; background: #101217; border: 1px solid #f1eee829; border-radius: 3px;
+  color: var(--ink, #f1eee8); pointer-events: none; visibility: hidden;
+  transition: visibility .14s;
+}
+#hover .hb.on { visibility: visible; }
+#hover .hb-in { opacity: 0; transform: translateY(4px); transition: opacity .14s, transform .14s; }
+#hover .hb.on .hb-in { opacity: 1; transform: none; }
+#hover .hb-t {
+  display: flex; align-items: center; gap: 8px; margin: 0;
+  font: 500 18px/1.3 Jost, Futura, "Century Gothic", sans-serif; color: var(--ink, #f1eee8);
+}
+#hover .hb-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+#hover .hb-s {
+  margin: 4px 0 0; font: 400 16px/1.4 Jost, Futura, "Century Gothic", sans-serif; color: var(--muted, #a9a7a1);
+}
+#hover .hb-s[hidden] { display: none; }
+
+/* The connecting line, from the planet edge to the box. */
+#hover .hl {
+  position: absolute; left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 50%;
+  background: #f1eee8a0; opacity: 0; transition: opacity .14s; pointer-events: none;
+}
+#hover .hl.on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  #hover, #hover * { transition: none !important; }
+}
+
+#hover .hn.disc { color: #2b1704; font-weight: 500; text-shadow: none; }
+#hover .hn:focus-visible { opacity: 1 !important; }
+@media (max-width: 559.98px) { #hover .hn { font-size: 15px; padding-inline: 4px; } }

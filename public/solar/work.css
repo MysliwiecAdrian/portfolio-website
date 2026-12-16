@@ -1,0 +1,28 @@
+/* Projects and Experience: one entry, set as editorial text. No boxes. */
+.c-projects, .c-experience { color: var(--ink); font-size: 18px; line-height: 1.55; max-width: 100%; }
+.c-projects h3, .c-experience h3 {
+  font-size: clamp(24px, 2.2vw, 28px); line-height: 1.2; font-weight: 500; text-wrap: balance;
+}
+.c-experience .meta {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; margin-top: 8px;
+}
+.c-projects .sub { color: var(--muted); margin-top: 6px; }
+.c-experience .period { color: var(--muted); }
+.c-projects .text, .c-experience .text { margin-top: 14px; text-wrap: pretty; }
+.c-experience .points { list-style: none; margin: 14px 0 0; padding: 0; }
+.c-experience .points li { position: relative; padding-left: 22px; }
+.c-experience .points li + li { margin-top: 6px; }
+.c-experience .points li::before {
+  content: ""; position: absolute; left: 2px; top: .6em; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--c, #f1eee8);
+}
+.c-projects .tech, .c-experience .tech { color: var(--muted); font-size: 16px; line-height: 1.5; margin-top: 14px; }
+.c-projects .src {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px;
+  color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em;
+  text-decoration-color: #f1eee880;
+}
+.c-projects .src:hover { text-decoration-color: currentColor; }
+.c-projects .sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}

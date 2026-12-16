@@ -1,0 +1,244 @@
+/* Shell: variables, reset, page frame, scrim, header, hint. Other modules style their own parts. */
+
+:root {
+  --bg: #08090c;
+  --ink: #f1eee8;
+  --muted: #a9a7a1;
+  --rule: #f1eee829;
+  --gut: max(4vw, 20px);
+  --head: 72px;
+  --dock: 72px;
+  --stage: 0px;
+  color-scheme: dark;
+}
+
+/* Narrow: the planet area is the top 38% of the screen, header is shorter */
+@media (max-width: 899.98px) {
+  :root {
+    --head: 60px;
+    --stage: 38vh;
+    --stage: 38svh;
+  }
+}
+
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 500; }
+ul, ol { list-style: none; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.5 Jost, Futura, "Century Gothic", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Links, buttons, focus */
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .28em;
+  text-decoration-color: #f1eee880;
+}
+a:hover { text-decoration-color: currentColor; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid #ffe2a0;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[hidden] { display: none !important; }
+
+/* Picture: the canvas fades in once the scene is ready */
+#space {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+body.lit #space { opacity: 1; }
+
+/* Scrim: keeps panel text readable over the planets. Never in overview. */
+#scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s;
+  background: linear-gradient(90deg, #08090cf2 0, #08090cf2 50%, #08090c00 64%);
+}
+body:not([data-view=overview]) #scrim { opacity: 1; }
+
+/* Narrow: solid from the bottom of the planet area down, so text never sits on the planet */
+@media (max-width: 899.98px) {
+  #scrim {
+    background: linear-gradient(
+      to bottom,
+      #08090c00 var(--stage),
+      #08090cf2 calc(var(--stage) + 4vh),
+      #08090c calc(var(--stage) + 10vh),
+      #08090c 100%
+    );
+  }
+}
+
+/* Header: name and role left, links right. Only the links take pointer input. */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  height: var(--head);
+  padding-inline: var(--gut);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  pointer-events: none;
+}
+
+header .who {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+header h1 {
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 500;
+  white-space: nowrap;
+  text-shadow: 0 0 10px var(--bg);
+}
+
+header .who p {
+  margin-top: 2px;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--muted);
+  text-shadow: 0 0 10px var(--bg);
+}
+
+header .links {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px 28px;
+  pointer-events: none;
+}
+
+header .links a {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 2px;
+  font-size: 16px;
+  text-shadow: 0 0 10px var(--bg);
+  white-space: nowrap;
+}
+
+/* Narrow: the name may wrap, so the block can grow past --head on a phone.
+   Links keep one row; they stay top-aligned with the name. */
+@media (max-width: 899.98px) {
+  header {
+    height: auto;
+    min-height: var(--head);
+    gap: 12px;
+    align-items: flex-start;
+    padding-top: 12px;
+  }
+  header .who { flex: 1 1 0; }
+  header h1 { font-size: 20px; line-height: 1.15; white-space: normal; overflow-wrap: anywhere; }
+  header .who p { font-size: 16px; }
+  header .links { gap: 4px 15px; min-height: 44px; margin-top: -10px; }
+  header .links a { font-size: 15px; }
+}
+
+/* Focused on narrow: the planet must stay clear, so the role and links go */
+@media (max-width: 899.98px) {
+  body:not([data-view=overview]) header .who p,
+  body:not([data-view=overview]) header .links {
+    display: none;
+  }
+}
+
+/* Hint: one line at the bottom centre, overview only */
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  translate: -50% 0;
+  z-index: 4;
+  margin: 0;
+  max-width: calc(100vw - 2 * var(--gut));
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--muted);
+  text-shadow: 0 0 10px var(--bg);
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .4s, visibility .4s;
+}
+body:not([data-view=overview]) #hint {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#hint .mouse { display: none; }
+#hint .touch { display: inline; }
+@media (hover: hover) and (pointer: fine) {
+  #hint .mouse { display: inline; }
+  #hint .touch { display: none; }
+}
+
+/* Reduced motion: no transitions at all */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Phones: name and role on one line each, links in their own row below */
+@media (max-width: 559.98px) {
+  header { flex-wrap: wrap; gap: 0; }
+  header .who { flex: 1 0 100%; }
+  header .links { margin: 0 0 0 -2px; gap: 4px 22px; }
+}

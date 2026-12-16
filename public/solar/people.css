@@ -1,0 +1,33 @@
+/* About */
+.c-about { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: start; }
+.c-about-photo { display: block; width: 200px; max-width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 2px; }
+.c-about-intro { font-size: 23px; line-height: 1.42; text-wrap: pretty; }
+.c-about-location { margin-top: 20px; color: var(--muted); }
+
+/* Education */
+.c-education-title { font-size: clamp(24px, 2.4vw, 28px); line-height: 1.2; font-weight: 500; text-wrap: balance; }
+.c-education-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; margin-top: 8px; }
+.c-education-period { color: var(--muted); white-space: nowrap; }
+.c-education-text { margin-top: 16px; max-width: 62ch; font-size: 17px; line-height: 1.55; }
+.c-education-note { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 17px; line-height: 1.55; }
+
+/* Contact */
+.c-contact-mail { font-size: clamp(22px, 3vw, 32px); line-height: 1.25; overflow-wrap: anywhere; }
+.c-contact-mail a { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: #f1eee880; }
+.c-contact-mail a:hover { text-decoration-color: currentColor; }
+.c-contact-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 22px; }
+.c-contact-button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 2px; background: var(--ink); color: var(--bg); font: inherit; font-weight: 500; cursor: pointer; }
+.c-contact-button:hover { background: #fff; }
+.c-contact-button:focus-visible { outline: 2px solid #ffe2a0; outline-offset: 4px; }
+.c-contact-status { color: var(--muted); font-size: 16px; line-height: 1.4; }
+.c-contact-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 36px 0 0; padding: 14px 0 0; border-top: 1px solid var(--rule); list-style: none; }
+.c-contact-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; text-decoration-color: #f1eee880; }
+.c-contact-links a:hover { text-decoration-color: currentColor; }
+
+/* Phones: the photo stacks above the text and the lead drops to 19px */
+@media (max-width: 559.98px) {
+  .c-about { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .c-about-photo { width: 160px; }
+  .c-about-intro { font-size: 19px; }
+  .c-contact-links a { font-size: 17px; }
+}
