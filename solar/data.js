@@ -1,7 +1,7 @@
 // Content and bodies for the solar system version. Keep in step with the main site in src/components.
 window.SOLAR = {
   person: {
-    name: "Adrian Mysliwiec", role: "Frontend & C++ Developer",
+    name: "Adrian Mysliwiec", role: "Software Engineer",
     intro: "I aim to build products that have a meaningful impact on people. Passionate about growing and adapting to new changes in life.",
     photo: "headshot.jpg", location: "New York City, NY", email: "mysliwiec2003@gmail.com",
     links: [
