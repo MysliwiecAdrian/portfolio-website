@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adrian Mysliwiec | Portfolio</title>
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="hover.css">
+<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="people.css">
+<link rel="stylesheet" href="work.css">
+<link rel="stylesheet" href="skills.css">
+<link rel="stylesheet" href="dock.css">
+</head>
+<body data-view="overview">
+<canvas id="space" aria-hidden="true"></canvas>
+<div id="scrim" aria-hidden="true"></div>
+<header data-text>
+  <div class="who"><h1>Adrian Mysliwiec</h1><p>Frontend &amp; C++ Developer</p></div>
+  <p class="links" id="links"></p>
+</header>
+<main>
+  <div id="hover" role="group" aria-label="Planets"></div>
+  <section id="panel" data-text hidden></section>
+</main>
+<p id="hint"><span class="mouse">Hover over a planet, then click to visit</span><span class="touch">Tap a planet to visit</span></p>
+<nav id="dock" data-text aria-label="Planets" hidden></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="data.js"></script>
+<script src="textures.js"></script>
+<script src="scene.js"></script>
+<script src="fallback.js"></script>
+<script src="hover.js"></script>
+<script src="people.js"></script>
+<script src="work.js"></script>
+<script src="skills.js"></script>
+<script src="panel.js"></script>
+<script src="dock.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
