@@ -3,7 +3,7 @@ window.SOLAR = {
   person: {
     name: "Adrian Mysliwiec", role: "Software Engineer",
     intro: "I aim to build products that have a meaningful impact on people. Passionate about growing and adapting to new changes in life.",
-    photo: "headshot.jpg", location: "New York City, NY", email: "mysliwiec2003@gmail.com",
+    photo: "solar/headshot.jpg", location: "New York City, NY", email: "mysliwiec2003@gmail.com",
     links: [
       { label: "Resume", href: "https://mysliwiec.dev/resume.pdf" },
       { label: "GitHub", href: "https://github.com/MysliwiecAdrian" },
