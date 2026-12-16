@@ -82,7 +82,7 @@ const education = [
     school: "CUNY Hunter College",
     location: "Manhattan, NYC",
     period: "2021 - 2025",
-    description: "Focused on software engineering, algorithms, and data structures. Graduated Magna Cum Laude. Minor in Sociology. Thomas Hunter Honors Program."
+    description: "Focused on software engineering, algorithms, and data structures. Graduated Magna Cum Laude. Thomas Hunter Honors Program."
   },
   {
     id: 2,
@@ -90,7 +90,15 @@ const education = [
     school: "CUNY Hunter College",
     location: "Manhattan, NYC",
     period: "2021 - 2025",
-    description: "Focused on global economics, public policy, and real-world mathematical applications. Graduated Magna Cum Laude. Minor in Sociology. Thomas Hunter Honors Program."
+    description: "Focused on global economics, public policy, and real-world mathematical applications. Graduated Magna Cum Laude. Thomas Hunter Honors Program."
+  },
+  {
+    id: 3,
+    degree: "Minor in Sociology",
+    school: "CUNY Hunter College",
+    location: "Manhattan, NYC",
+    period: "2021 - 2025",
+    description: ""
   }
 ];
 
@@ -175,7 +183,7 @@ export function Experience() {
           {/* Education */}
           <div>
             <h3 className="text-2xl mb-8 text-center">Education</h3>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {education.map((edu) => (
                 <Card key={edu.id}>
                   <CardHeader>
@@ -192,7 +200,7 @@ export function Experience() {
                         <MapPin className="w-4 h-4" />
                         {edu.location}
                       </div>
-                      <p className="text-sm mt-3">{edu.description}</p>
+                      {edu.description && <p className="text-sm mt-3">{edu.description}</p>}
                     </div>
                   </CardContent>
                 </Card>

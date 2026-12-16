@@ -31,9 +31,9 @@
         `<article class="c-education-degree">` +
           `<h3 class="c-education-title">${esc(d.title)}</h3>` +
           `<p class="c-education-meta"><span class="c-education-place">${esc(d.place)}</span><span class="c-education-period">${esc(d.period)}</span></p>` +
-          `<p class="c-education-text">${esc(d.text)}</p>` +
+          (d.text ? `<p class="c-education-text">${esc(d.text)}</p>` : '') +
         `</article>` +
-        (data.educationNote ? `<p class="c-education-note">${esc(data.educationNote)}</p>` : '') +
+        (d.text && data.educationNote ? `<p class="c-education-note">${esc(data.educationNote)}</p>` : '') +
       `</div>`;
     }
   };
