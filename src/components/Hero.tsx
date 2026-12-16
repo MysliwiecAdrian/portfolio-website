@@ -69,7 +69,7 @@ export function Hero() {
                   Hi, I'm <span className="text-primary">Adrian Mysliwiec</span>
                 </h1>
                 <h2 className="text-xl md:text-2xl text-muted-foreground">
-                  Frontend & C++ Developer
+                  Software Engineer
                 </h2>
                 <p className="text-lg text-muted-foreground max-w-lg">
                   I aim to build products that have a meaningful impact on people. Passionate about growing and adapting to new changes in life.
