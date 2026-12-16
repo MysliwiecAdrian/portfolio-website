@@ -13,7 +13,7 @@ window.SOLAR = {
   // look: texture recipe. size: radius in scene units (sun = 5). orbit: distance from sun.
   bodies: [
     { id: "about", label: "About", look: "sun", size: 5, orbit: 0, moons: [] },
-    { id: "education", label: "Education", look: "rocky", size: 1.0, orbit: 11, moons: ["cs", "econ"] },
+    { id: "education", label: "Education", look: "rocky", size: 1.0, orbit: 11, moons: ["cs", "econ", "minor"] },
     { id: "skills", label: "Skills", look: "ocean", size: 1.5, orbit: 17, moons: [] },
     { id: "projects", label: "Projects", look: "desert", size: 1.25, orbit: 24.5, moons: ["unordinary", "campus", "ossim"] },
     { id: "experience", label: "Experience", look: "ringed", size: 2.7, orbit: 36, moons: ["accenture", "hunter", "unadat", "msk", "pharmaspectra"] },
@@ -21,9 +21,10 @@ window.SOLAR = {
   ],
   education: [
     { id: "cs", title: "Bachelor of Arts in Computer Science", place: "CUNY Hunter College", period: "2021 - 2025", text: "Focused on software engineering, algorithms, and data structures." },
-    { id: "econ", title: "Bachelor of Arts in Economics", place: "CUNY Hunter College", period: "2021 - 2025", text: "Focused on global economics, public policy, and real-world mathematical applications." }
+    { id: "econ", title: "Bachelor of Arts in Economics", place: "CUNY Hunter College", period: "2021 - 2025", text: "Focused on global economics, public policy, and real-world mathematical applications." },
+    { id: "minor", title: "Minor in Sociology", place: "CUNY Hunter College", period: "2021 - 2025", text: "" }
   ],
-  educationNote: "Graduated Magna Cum Laude. Minor in Sociology. Thomas Hunter Honors Program.",
+  educationNote: "Graduated Magna Cum Laude. Thomas Hunter Honors Program.",
   skills: [
     { title: "Frontend development", items: [["React/Next.js",85],["TypeScript",80],["HTML/CSS",95],["Tailwind CSS",79]] },
     { title: "Backend development", items: [["Node.js",88],["Python",82],["PostgreSQL",85],["SQL",80]] },
@@ -47,14 +48,14 @@ window.SOLAR = {
   // One line per body for the hover box, and short names for moon tabs and moon hover boxes.
   blurbs: {
     about: "Who I am and where I'm based",
-    education: "Two degrees from CUNY Hunter College",
+    education: "Two degrees and a minor from CUNY Hunter College",
     skills: "24 skills across six areas",
     projects: "Three projects, with code on GitHub",
     experience: "Five roles, most recently at Accenture",
     contact: "Email, GitHub and LinkedIn"
   },
   short: {
-    cs: "Computer Science", econ: "Economics",
+    cs: "Computer Science", econ: "Economics", minor: "Sociology Minor",
     unordinary: "Unordinary", campus: "Campus Management", ossim: "OS Simulation",
     accenture: "Accenture", hunter: "Hunter College", unadat: "Unadat", msk: "Sloan Kettering", pharmaspectra: "Pharmaspectra"
   },
